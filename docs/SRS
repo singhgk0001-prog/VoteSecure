@@ -1,0 +1,491 @@
+SOFTWARE REQUIREMENTS SPECIFICATION (SRS)
+Project Name: VoteSecure
+Secure Online Polling and Anonymous Voting System
+Document Version: 1.1
+Project Type: Full Stack Web Application
+Architecture: Three-Tier Architecture with Modular Backend
+Technology Stack
+Frontend:
+•	HTML5
+•	CSS3
+•	JavaScript
+•	React.js
+•	Tailwind CSS
+Backend:
+•	Node.js
+•	Express.js
+•	REST APIs
+Database:
+•	MySQL
+•	Prisma ORM
+Authentication & Security:
+•	JWT
+•	bcrypt
+•	Role-Based Access Control
+Development Tools:
+•	Git
+•	GitHub
+•	Postman
+•	VS Code
+•	MySQL Workbench
+________________________________________
+1. PROJECT OVERVIEW
+VoteSecure is a secure, web-based online polling and voting platform that allows authorized administrators to create and manage polls while verified and approved users can participate in voting.
+The application consists of two primary interfaces:
+1.	Admin Panel
+2.	Voter Panel
+Administrators can create polls, manage voter registrations, approve or reject applications, monitor voting participation and analyze election results.
+Users can register, submit their applications for administrator verification, access eligible polls after approval and cast their votes.
+The most important feature of this application is Anonymous Voting.
+Administrators can monitor who has voted and who has not voted, but they cannot identify which candidate or option an individual voter selected.
+The application will also implement duplicate vote prevention, automatic poll closure, voting analytics and automatic result declaration.
+2. PROBLEM STATEMENT
+Traditional polling systems often face several problems:
+•	Unauthorized voter participation.
+•	Duplicate voting.
+•	Lack of proper voter verification.
+•	Lack of voter privacy.
+•	Manual vote counting.
+•	Limited participation monitoring.
+•	Possibility of administrative manipulation.
+•	Lack of transparent result management.
+VoteSecure aims to address these problems through administrator-controlled voter registration, secure authentication, anonymous ballot management, database-level duplicate prevention and automated result calculation.
+3. PROJECT OBJECTIVES
+The primary objectives are:
+1.	Develop a secure online polling platform.
+2.	Provide separate interfaces for administrators and voters.
+3.	Implement admin-approved voter registration.
+4.	Allow administrators to create and manage polls.
+5.	Ensure one vote per eligible voter per poll.
+6.	Implement anonymous ballot storage.
+7.	Prevent administrators from identifying individual voting choices.
+8.	Provide comprehensive voting analytics.
+9.	Allow administrators to monitor voter participation.
+10.	Automatically close polls after their scheduled duration.
+11.	Automatically calculate and declare final results.
+12.	Maintain administrative activity logs.
+4. USER ROLES
+The application will have two primary user roles.
+4.1 Administrator
+The administrator manages the complete polling system.
+Responsibilities:
+•	Secure admin login.
+•	View registered users.
+•	Review pending registration applications.
+•	Approve or reject voter applications.
+•	Suspend approved accounts.
+•	Create and manage polls.
+•	Add and manage candidates.
+•	Configure poll duration.
+•	Activate, pause and close polls.
+•	Monitor voter participation.
+•	View voting analytics.
+•	View final election results.
+•	Download election reports.
+•	Review administrative activity logs.
+Important restriction:
+Administrators must not have access to information directly connecting a voter's identity with their selected candidate.
+4.2 Voter
+A voter is a registered user whose application has been approved by an administrator.
+Responsibilities:
+•	Register an account.
+•	Submit personal and institutional details.
+•	Log in securely.
+•	Check registration status.
+•	Access the voter dashboard after approval.
+•	View available polls.
+•	Check poll eligibility.
+•	Cast anonymous votes.
+•	View personal voting status.
+•	View voting history without revealing selected options.
+•	View final results when available.
+Important restriction:
+A voter cannot modify or withdraw a submitted vote.
+5. FUNCTIONAL REQUIREMENTS
+5.1 User Registration and Authentication
+FR-01: The system shall provide separate login interfaces for administrators and voters.
+FR-02: Users shall be able to register using their personal and institutional information.
+FR-03: Registration shall require:
+•	Full Name.
+•	Email Address.
+•	Password.
+•	Unique Student ID / Voter ID.
+•	Department.
+•	Phone Number (optional).
+FR-04: The system shall prevent duplicate registrations using unique email addresses and voter identifiers.
+FR-05: Newly registered users shall automatically receive PENDING_APPROVAL status.
+FR-06: Users shall not be allowed to participate in voting before administrator approval.
+FR-07: Passwords shall be securely hashed before database storage.
+FR-08: The system shall implement JWT-based authentication.
+FR-09: The system shall implement role-based authorization.
+FR-10: The backend shall verify account status before allowing access to protected operations.
+FR-11: The system shall support secure logout and session management.
+Note: Email OTP verification is excluded from Version 1.0 and may be introduced in a future version.
+5.2 Admin Voter Verification
+FR-12: Administrators shall have access to pending voter applications.
+FR-13: Administrators shall be able to review submitted voter information.
+FR-14: Administrators shall be able to verify Student ID / Voter ID details against an authoritative institutional voter list.
+FR-15: Administrators shall be able to approve or reject applications.
+FR-16: Approved users shall become registered voters.
+FR-17: Rejected users shall not be allowed to participate in voting.
+FR-18: Users shall be able to view their registration status.
+FR-19: Administrators shall be able to suspend previously approved accounts.
+FR-20: The system shall maintain approval and rejection history.
+Registration statuses:
+•	PENDING_APPROVAL
+•	APPROVED
+•	REJECTED
+•	SUSPENDED
+5.3 Admin Dashboard
+FR-21: Administrators shall have access to a centralized dashboard.
+FR-22: The dashboard shall display:
+•	Total registered users.
+•	Total approved voters.
+•	Pending applications.
+•	Rejected applications.
+•	Suspended accounts.
+•	Total polls.
+•	Active polls.
+•	Upcoming polls.
+•	Completed polls.
+•	Total votes received.
+FR-23: The dashboard shall provide graphical representations of voting statistics.
+FR-24: Administrators shall be able to search, filter and manage voter information.
+5.4 Poll Creation and Management
+FR-25: Administrators shall be able to create new polls.
+FR-26: Poll creation shall require:
+•	Poll Title.
+•	Poll Description.
+•	Start Date and Time.
+•	End Date and Time.
+•	Candidate or Option Details.
+•	Eligible Voter Group.
+•	Result Visibility Configuration.
+FR-27: Administrators shall be able to edit draft polls.
+FR-28: Administrators shall be able to schedule polls for future dates.
+FR-29: The system shall automatically activate scheduled polls when their start time arrives.
+FR-30: Administrators shall be able to pause active polls.
+FR-31: Administrators shall be able to resume paused polls.
+FR-32: Administrators shall be able to cancel eligible polls.
+FR-33: Poll configuration shall become immutable after activation, except for controlled administrative actions that do not alter election choices or voting rules.
+FR-34: Completed polls shall not be reopened or modified.
+Poll statuses:
+•	DRAFT
+•	SCHEDULED
+•	ACTIVE
+•	PAUSED
+•	COMPLETED
+•	CANCELLED
+5.5 Voter Dashboard
+FR-35: Approved voters shall have access to their personal dashboard.
+FR-36: The dashboard shall display:
+•	Available Polls.
+•	Upcoming Polls.
+•	Active Polls.
+•	Completed Polls.
+•	Poll Descriptions.
+•	Voting Deadlines.
+•	Personal Voting Status.
+FR-37: Voters shall only participate in polls for which they are eligible.
+FR-38: Voters shall be able to view their voting history without revealing their selected candidates.
+5.6 Voting Mechanism
+FR-39: The system shall allow eligible voters to cast one vote per poll.
+FR-40: The backend shall validate voter authentication and eligibility before accepting a vote.
+FR-41: The backend shall verify whether the poll is currently accepting votes.
+FR-42: The system shall prevent duplicate voting using database-level unique constraints.
+FR-43: The system shall use atomic database transactions when recording votes and updating participation.
+FR-44: Voters shall receive confirmation after successful voting.
+FR-45: Submitted votes shall not be editable or removable by voters.
+FR-46: The system shall reject voting requests after the poll closing time.
+FR-47: The system shall prevent unauthorized users from accessing voting endpoints.
+5.7 Anonymous Voting
+This is the most important feature of VoteSecure.
+FR-48: The system shall maintain voter participation information separately from anonymous ballot information.
+FR-49: Participation records shall identify whether an eligible voter has voted in a particular poll.
+FR-50: Anonymous ballot records shall contain poll and selected candidate information without directly storing voter identity.
+FR-51: Administrators shall be able to view voter participation records.
+FR-52: Administrators shall not be able to identify which candidate an individual voter selected.
+FR-53: Voting APIs shall not expose individual voter selections.
+FR-54: Application logs shall not store voter identities together with their selected candidates.
+FR-55: The system shall implement restricted database access and security mechanisms to protect ballot anonymity.
+FR-56: Final results shall be calculated using anonymous ballot records.
+Important architectural requirement:
+Separating participation and ballot tables is the initial implementation approach. Strong anonymity will require additional protections against correlation through timestamps, transaction records, application logs and privileged database access.
+A cryptographic anonymous voting mechanism may be introduced in a future version.
+5.8 Voting Analytics
+FR-57: Administrators shall be able to monitor overall voter participation.
+FR-58: The system shall calculate:
+•	Total Eligible Voters.
+•	Total Votes Received.
+•	Total Voters Who Have Not Voted.
+•	Participation Percentage.
+•	Candidate-Wise Vote Counts.
+•	Candidate-Wise Vote Percentages.
+FR-59: The system shall display graphical voting statistics.
+FR-60: Administrators shall be able to view poll-wise participation reports.
+FR-61: Analytics shall not expose individual voter choices.
+5.9 Automatic Result Declaration
+FR-62: The system shall automatically close polls after their scheduled end time.
+FR-63: The backend shall reject new voting submissions after the deadline.
+FR-64: The system shall calculate final vote counts for every candidate.
+FR-65: The system shall calculate candidate-wise voting percentages.
+FR-66: The system shall identify the winning candidate.
+FR-67: The system shall handle tie situations according to predefined election rules.
+FR-68: Final results shall become visible according to the configured result visibility rules.
+FR-69: Completed election results shall be protected against unauthorized modification.
+5.10 Audit Logging
+FR-70: The system shall maintain administrative activity logs.
+FR-71: Audit logs shall record:
+•	Administrator ID.
+•	Action Performed.
+•	Related Poll or User ID.
+•	Timestamp.
+•	Relevant Action Details.
+FR-72: Important activities such as poll creation, activation, pausing, cancellation, voter approval and result finalization shall be recorded.
+FR-73: Audit logs shall not contain individual voter selections.
+6. NON-FUNCTIONAL REQUIREMENTS
+6.1 Security
+•	Secure password hashing.
+•	JWT-based authentication.
+•	Role-based authorization.
+•	Input validation.
+•	Protection against SQL injection.
+•	Rate limiting.
+•	Secure HTTP headers.
+•	Environment-based secret management.
+•	Restricted administrative permissions.
+•	Protection against unauthorized API access.
+6.2 Performance
+•	Support multiple simultaneous users.
+•	Efficient voting operations.
+•	Optimized database queries.
+•	Efficient dashboard statistics.
+•	Responsive application performance.
+6.3 Reliability
+•	Voting records must not be partially saved.
+•	Database transactions must maintain consistency.
+•	Concurrent voting requests must be handled correctly.
+•	Errors must not result in duplicate or lost votes.
+6.4 Usability
+•	Responsive user interface.
+•	Simple navigation.
+•	Clear voting instructions.
+•	Accessible forms.
+•	User-friendly error messages.
+6.5 Maintainability
+•	Modular backend architecture.
+•	Reusable React components.
+•	Centralized error handling.
+•	Consistent API structure.
+•	Proper documentation.
+•	Git-based version control.
+7. TECHNOLOGY STACK
+Frontend:
+•	HTML5
+•	CSS3
+•	JavaScript
+•	React.js
+•	Tailwind CSS
+•	React Router
+•	Axios
+•	Recharts
+Backend:
+•	Node.js
+•	Express.js
+•	REST APIs
+•	JWT
+•	bcrypt
+•	Zod
+Database:
+•	MySQL
+•	Prisma ORM
+Development Tools:
+•	VS Code
+•	Git
+•	GitHub
+•	Postman
+•	MySQL Workbench
+Testing:
+•	Jest or Vitest
+•	Supertest
+•	OWASP ZAP
+Deployment:
+•	Vercel or equivalent frontend hosting.
+•	Render or equivalent backend hosting.
+•	Managed MySQL database.
+8. MAJOR APPLICATION WORKFLOWS
+8.1 Voter Registration Workflow
+| |
+APPROVE REJECT
+| |
+v v
+APPROVED REJECTED
+VOTER
+|
+v
+Voter Dashboard
+|
+v
+Eligible to Vote
+8.2 Poll Creation Workflow
+Admin Login
+|
+v
+Admin Dashboard
+|
+v
+Create Poll
+|
+v
+Add Candidates
+|
+v
+Configure Eligibility
+|
+v
+Set Start and End Time
+|
+v
+Save as Draft / Schedule
+|
+v
+Activate Poll
+|
+v
+Voting Begins
+8.3 Voting Workflow
+Voter Login
+|
+v
+View Active Polls
+|
+v
+Check Eligibility
+|
+v
+Check Previous Participation
+|
+v
+Select Candidate
+|
+v
+Confirm Vote
+|
+v
+Backend Validation
+|
+v
+Atomic Voting Transaction
+|
+v
+Anonymous Ballot Stored
+|
+v
+Participation Updated
+|
+v
+Voting Confirmation
+8.4 Result Declaration Workflow
+Poll End Time Reached
+|
+v
+New Voting Submissions Rejected
+|
+v
+Poll Marked Completed
+|
+v
+Valid Ballots Counted
+|
+v
+Candidate-Wise Results Calculated
+|
+v
+Winner Determined
+|
+v
+Final Results Published
+9. DATABASE REQUIREMENTS
+The application shall use MySQL as its primary relational database.
+Initial database entities:
+1.	User
+2.	Poll
+3.	Candidate
+4.	PollEligibility
+5.	VoterParticipation
+6.	AnonymousBallot
+7.	AuditLog
+8.	RefreshToken
+Important database constraints:
+•	Email addresses must be unique.
+•	Voter identifiers must be unique.
+•	Participation must be unique for each voter and poll.
+•	Candidate records must belong to valid polls.
+•	Ballots must reference valid polls and candidates.
+•	Voting operations must use database transactions.
+The AnonymousBallot model shall not contain a voter ID.
+The database architecture must avoid creating a direct relationship between voter identity and candidate selection.
+10. PROJECT SCOPE
+Included in Version 1.0
+•	Admin authentication.
+•	Voter registration.
+•	Admin-approved registration.
+•	JWT authentication.
+•	Role-based authorization.
+•	Poll creation and management.
+•	Candidate management.
+•	Voter eligibility.
+•	Anonymous voting.
+•	Duplicate vote prevention.
+•	Participation analytics.
+•	Automatic poll closure.
+•	Automatic result declaration.
+•	Administrative audit logs.
+•	Responsive dashboards.
+Excluded from Version 1.0
+•	Email OTP verification.
+•	SMS verification.
+•	QR-based verification.
+•	Advanced cryptographic anonymous credentials.
+•	Blockchain-based voting.
+•	Government election integration.
+Potential Future Enhancements
+•	Email OTP verification.
+•	QR-based voter verification.
+•	Cryptographic ballot verification.
+•	Digital voting receipts.
+•	Tamper-evident audit mechanisms.
+•	Downloadable PDF election reports.
+•	Advanced election analytics.
+•	Multi-administrator management.
+•	Real-time dashboard updates.
+11. ASSUMPTIONS AND CONSTRAINTS
+1.	The application is initially designed for college elections, student organizations, clubs and online polling.
+2.	Every voter must have a unique identity.
+3.	The administrator is responsible for verifying the identity and eligibility of registered users.
+4.	Administrator approval is mandatory before voting access is granted.
+5.	Each poll can define its own eligible voter group.
+6.	Each eligible voter can cast only one vote per poll.
+7.	Administrators cannot access individual voting choices.
+8.	Poll results are published according to configured visibility rules.
+9.	The backend is responsible for validating all voting operations.
+10.	Server-side time is the authoritative source for poll scheduling.
+11.	Email OTP verification is not required in Version 1.0.
+12. PROJECT SUCCESS CRITERIA
+The project will be considered functionally successful when:
+1.	Users can register successfully.
+2.	Administrators can approve or reject registration applications.
+3.	Only approved and eligible users can vote.
+4.	Duplicate voting is prevented, including concurrent submissions.
+5.	Voter participation is recorded correctly.
+6.	Individual voting choices cannot be retrieved through administrator interfaces.
+7.	Polls open and close according to configured schedules.
+8.	Final voting statistics are calculated correctly.
+9.	Results are automatically declared.
+10.	Administrative activities are recorded.
+11.	The application works across desktop and mobile devices.
+________________________________________
+END OF SOFTWARE REQUIREMENTS SPECIFICATION
+Project: VoteSecure – Secure Online Polling and Anonymous Voting System
+Document Version: 1.1
+
